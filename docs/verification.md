@@ -8,13 +8,13 @@ We tested StagedImports 0.1.0 at [f81715c](https://github.com/abdullahozguner/St
 | Windows x64 | 22.16.0 | 2.55.0.windows.3 | 60 | 0 | 6 | Pass | Pass |
 | Windows x64 | 24.22.1 | 2.55.0.windows.3 | 60 | 0 | 6 | Pass | Pass |
 
-Both Windows runs used a fresh native checkout and returned exit code 0. The six [POSIX-only tests](../test/safety.test.mjs) cover unusual file names and encodings, Git helper programs, permissions and symbolic links. These tests ran on Linux. Repeating the Windows checks separately produced the same results. The checkout and its Git index remained unchanged. Native macOS and Linux with Node.js 22 were not tested.
+Both Windows runs used a fresh native checkout and returned exit code 0. The six [POSIX-only tests](../test/safety.test.mjs) cover unusual file names and encodings, Git helper programs, permissions and symbolic links. These tests ran on Linux. Repeating the Windows checks separately produced the same results. The checkout and its Git index remained unchanged. The original verification did not cover native macOS or Linux with Node.js 22. See the [current CI runs](https://github.com/abdullahozguner/StagedImports/actions/workflows/ci.yml) for Linux and Windows on Node.js 22 and 24.
 
 ## Functional checks
 
 - The suite covers staged versus working copies, partial staging, intent-to-add, deletions, renames, linked worktrees, alternate indexes, SHA-256 repositories, type-only references and JSX.
 - Safety checks cover ignored unreadable files, project configuration side effects, Git filters and tracing, unusual filenames, malformed sources, conflicting index entries, changed snapshots, symlinks, submodules and unavailable blobs.
-- `node demo.mjs` reported three findings and then zero after the fixture correction. The sample JSON in the [README](../README.md) matched an actual CLI response and validated against the [schema](report.schema.json).
+- `node demo.mjs` reported three findings and then zero after the fixture correction. The sample JSON in the [CLI reference](README.md#automation-contract) matched an actual CLI response and validated against the [schema](report.schema.json).
 - A temporary copy of the tool staged with `core.autocrlf=true` retained the parser and license bytes. Scanning that copy with `--all` checked 19 sources and 27 relative imports, returned no findings and left the index bytes unchanged. This exercises Git line-ending rules on Linux.
 - An isolated offline npm installation exposed the local `stagedimports` command. A missing target, a working-tree copy and a staged copy produced the expected sequence of `missing`, `untracked` and `clean`.
 

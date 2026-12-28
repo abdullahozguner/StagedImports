@@ -6,7 +6,7 @@ A short, reproducible example is the most useful contribution. Use a temporary r
 
 1. Show the source file, import string and intended target. A two-file example is ideal.
 2. Say which files you staged and what you changed afterward. If a file was ignored, include only the relevant synthetic ignore rule.
-3. Run the CLI against that temporary repository. Report the command, expected result, actual [diagnostic code](README.md#act-on-a-finding) and exit code.
+3. Run the CLI against that temporary repository. Report the command, expected result, actual [diagnostic code](docs/README.md#act-on-a-finding) and exit code.
 4. Include the OS, filesystem case sensitivity if known, Node version and Git version. If this involves resolution, mention the runtime or bundler.
 
 For a possible security problem, see [SECURITY.md](SECURITY.md).
@@ -22,3 +22,9 @@ Use Node.js 22 or 24 and a recent Git. No dependency installation is required.
 - Keep parser updates separate from behavior changes. Follow the [vendor update guide](vendor/README.md).
 
 Run `node verify.mjs` from the repository root. Use `node --test` for detailed failures. For performance changes, include the scenario, number of samples and timings from `node bench.mjs`. Report any platforms you could not test.
+
+## Continuous integration
+
+[GitHub Actions](https://github.com/abdullahozguner/StagedImports/actions/workflows/ci.yml) runs on pushes and pull requests to `main`. Each job runs the tests and demo on Ubuntu or Windows with Node.js 22 or 24, then packs and installs a local archive offline in an empty directory and checks the CLI launcher. On pushes, the Node.js 24 jobs also test the README install command from GitHub in a temporary prefix.
+
+The workflow has read-only repository access. It does not publish packages or use external AI accounts. Report platform-specific skips and investigate new ones. Keep credentials and personal projects out of test fixtures.

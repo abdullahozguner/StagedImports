@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">StagedImports</title>
+  <rect width="128" height="128" rx="25" fill="#080e24"/>
+  <path fill="#64caff" d="m16 89 15-8 33 18 33-18 15 8q3 2 0 4l-46 24q-2 1-4 0L16 93q-3-2 0-4Z"/>
+  <path fill="#3986ff" d="m16 66 31-16 6 8-9 5 20 11 20-11-9-5 6-8 31 16q3 2 0 4L66 95q-2 1-4 0L16 70q-3-2 0-4Z"/>
+  <path fill="#fff" d="M57 12h14v32h11L64 67 46 44h11Z"/>
+</svg>

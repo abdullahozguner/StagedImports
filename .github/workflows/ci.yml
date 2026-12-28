@@ -42,3 +42,17 @@ jobs:
           npm install --prefix "$dest" --offline --ignore-scripts --no-audit --no-fund "./$package"
           cd "$dest"
           ./node_modules/.bin/stagedimports --help
+      - name: Test the documented release install
+        if: github.event_name == 'push' && matrix.node == 24
+        env:
+          npm_config_prefix: ${{ runner.temp }}/release-cli
+          npm_config_audit: "false"
+          npm_config_fund: "false"
+        run: |
+          npm install -g --ignore-scripts https://github.com/abdullahozguner/StagedImports/archive/refs/tags/v0.1.0.tar.gz
+          cd "$npm_config_prefix"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            ./stagedimports --help
+          else
+            ./bin/stagedimports --help
+          fi
