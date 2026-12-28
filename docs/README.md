@@ -28,6 +28,8 @@ The current directory selects the repository. Running inside a subdirectory stil
 
 ## Choose the check
 
+Run `stagedimports --demo` from a normal terminal for an isolated example. The demo creates a temporary repository. The scanning commands below only read the selected project.
+
 | Command | Scope |
 | --- | --- |
 | `node cli.mjs` | Check all relative references in staged additions and edits. Also check older importers affected by a staged removal, rename or file type change. |
@@ -36,6 +38,8 @@ The current directory selects the repository. Running inside a subdirectory stil
 | `node cli.mjs --help` or `--version` | Show usage or print the version without opening a repository. |
 
 A staged removal triggers a scan of the remaining indexed sources. For unchanged importers, only references whose candidate paths include a removed path count in the default mode. This catches a deleted dependency without reporting every old missing import. A parse error in a source needed for this scan still stops the check.
+
+When zero files are selected, the text report distinguishes an empty selection from a full index with no supported source files. Neither case changes the exit status or JSON. Check `filesChecked` before interpreting a clean report as evidence of coverage.
 
 ### Optional pre-commit use
 
@@ -81,7 +85,7 @@ Text findings and summaries go to stdout. Text errors go to stderr. With `--json
 ```json
 {
   "schemaVersion": 1,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "mode": "staged",
   "status": "findings",
   "filesChecked": 1,
@@ -131,10 +135,10 @@ To build an offline archive from a Git checkout, run this in the StagedImports d
 npm pack --offline --ignore-scripts
 ```
 
-Use the generated `stagedimports-0.1.0.tgz` file for the next command. Run it inside the project where you want the executable. This opt-in installation changes the project’s development dependencies and can update its lockfile.
+Use the generated `stagedimports-0.1.1.tgz` file for the next command. Run it inside the project where you want the executable. This opt-in installation changes the project’s development dependencies and can update its lockfile.
 
 ```sh
-npm install --save-dev --offline --ignore-scripts --no-audit --no-fund "/path/to/StagedImports/stagedimports-0.1.0.tgz"
+npm install --save-dev --offline --ignore-scripts --no-audit --no-fund "/path/to/StagedImports/stagedimports-0.1.1.tgz"
 ```
 
 Use `stagedimports` inside an npm script or invoke `./node_modules/.bin/stagedimports` directly. In PowerShell the local launcher is `.\node_modules\.bin\stagedimports.cmd`. The npm archive has no external package dependencies. Offline installation in an existing project requires its other dependencies to be available locally. For a team, use a shared, project-relative archive path if you intend to commit the dependency.

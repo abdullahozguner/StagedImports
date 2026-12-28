@@ -25,6 +25,6 @@ Run `node verify.mjs` from the repository root. Use `node --test` for detailed f
 
 ## Continuous integration
 
-[GitHub Actions](https://github.com/abdullahozguner/StagedImports/actions/workflows/ci.yml) runs on pushes and pull requests to `main`. Each job runs the tests and demo on Ubuntu or Windows with Node.js 22 or 24, then packs and installs a local archive offline in an empty directory and checks the CLI launcher. On pushes, the Node.js 24 jobs also test the README install command from GitHub in a temporary prefix.
+[GitHub Actions](https://github.com/abdullahozguner/StagedImports/actions/workflows/ci.yml) runs on pushes and pull requests to `main` and on published releases. Each job runs the tests and demo on Ubuntu, Windows or macOS with Node.js 22 or 24, then packs and installs a local archive offline in an empty directory and checks the CLI launcher. On pushes and published releases, the Node.js 24 jobs run the demo via npx and install the GitHub archive into a temporary prefix. Pull requests use the offline package only.
 
 The workflow has read-only repository access. It does not publish packages or use external AI accounts. Report platform-specific skips and investigate new ones. Keep credentials and personal projects out of test fixtures.

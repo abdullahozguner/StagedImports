@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 · 2026-12-28
+
+- Run `stagedimports --demo` without cloning the repository. Help and invalid-option messages use the installed command.
+- Explain empty staged checks and empty full scans separately. Keep the JSON v1 report and exit codes unchanged.
+- Verify the packaged launcher and the demo on Windows, Linux and macOS with Node.js 22 and 24.
+
 ## 0.1.0 · 2026-12-28
 
 First private distribution for local use. The archive contains the CLI, English documentation, an offline npm package, a self-contained demo and repeatable verification checks. No registry publication is required.

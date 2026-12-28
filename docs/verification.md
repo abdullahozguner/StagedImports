@@ -1,5 +1,11 @@
 # Verification
 
+## 0.1.1
+
+[Automated checks](https://github.com/abdullahozguner/StagedImports/actions/runs/52347738768) cover the packaged demo and empty-selection hints in addition to the checks below. Use `node verify.mjs --json` in the source checkout to reproduce the current suite, demo and mixed check. See the job logs for platform-specific pass and skip counts.
+
+## 0.1.0 baseline
+
 We tested StagedImports 0.1.0 at [f81715c](https://github.com/abdullahozguner/StagedImports/commit/f81715c249523ffbbdea28c51eef5131a754b5dd) on 28 December 2026. Run `node verify.mjs` from the tool directory to repeat the tests, demo and mixed import check with your current Node version. Use `--json` for a machine-readable summary.
 
 | Platform | Node.js | Git | Passed | Failed | Skipped | Demo | Mixed check |
@@ -8,7 +14,7 @@ We tested StagedImports 0.1.0 at [f81715c](https://github.com/abdullahozguner/St
 | Windows x64 | 22.16.0 | 2.55.0.windows.3 | 60 | 0 | 6 | Pass | Pass |
 | Windows x64 | 24.22.1 | 2.55.0.windows.3 | 60 | 0 | 6 | Pass | Pass |
 
-Both Windows runs used a fresh native checkout and returned exit code 0. The six [POSIX-only tests](../test/safety.test.mjs) cover unusual file names and encodings, Git helper programs, permissions and symbolic links. These tests ran on Linux. Repeating the Windows checks separately produced the same results. The checkout and its Git index remained unchanged. The original verification did not cover native macOS or Linux with Node.js 22. See the [current CI runs](https://github.com/abdullahozguner/StagedImports/actions/workflows/ci.yml) for Linux and Windows on Node.js 22 and 24.
+Both Windows runs used a fresh native checkout and returned exit code 0. The six [POSIX-only tests](../test/safety.test.mjs) cover unusual file names and encodings, Git helper programs, permissions and symbolic links. These tests ran on Linux. Repeating the Windows checks separately produced the same results. The checkout and its Git index remained unchanged. The original verification did not cover native macOS or Linux with Node.js 22. See the [current CI runs](https://github.com/abdullahozguner/StagedImports/actions/workflows/ci.yml) for the latest platform matrix.
 
 ## Functional checks
 

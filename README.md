@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/abdullahozguner/StagedImports/actions/workflows/ci.yml"><img src="https://github.com/abdullahozguner/StagedImports/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
-  <a href="https://github.com/abdullahozguner/StagedImports/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-2765ce" alt="Release v0.1.0"></a>
+  <a href="https://github.com/abdullahozguner/StagedImports/releases/tag/v0.1.1"><img src="https://img.shields.io/badge/release-v0.1.1-2765ce" alt="Release v0.1.1"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22%2B-37465c" alt="Node.js 22 or newer"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-37465c" alt="MIT license"></a>
 </p>
@@ -21,12 +21,10 @@ You staged `App.tsx` but forgot `Title.ts`. Your app runs locally. The next chec
 
 ## Try it locally
 
-With Node.js 22+ and Git, run this outside your projects. No package install is required.
+With **Node.js 22+, npm and Git**, run this from a trusted folder. It downloads the tagged source from GitHub to the npm cache and runs the demo without a global install. Use `npx.cmd` in Windows PowerShell if needed.
 
 ```sh
-git clone https://github.com/abdullahozguner/StagedImports.git
-cd StagedImports
-node demo.mjs
+npx --ignore-scripts https://github.com/abdullahozguner/StagedImports/archive/refs/tags/v0.1.1.tar.gz --demo
 ```
 
 Expect **3 findings → 0 findings**. The demo fixes a temporary sample project and removes it when finished.
@@ -44,19 +42,32 @@ The corrected example ends with two relative imports checked and zero findings.
 
 </details>
 
-## Install
-
-For regular use, install the [tagged release](https://github.com/abdullahozguner/StagedImports/releases/tag/v0.1.0) directly from GitHub. This adds the `stagedimports` command to your global npm tools. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
+<details>
+<summary>Run from a source checkout without npm</summary>
 
 ```sh
-npm install -g --ignore-scripts https://github.com/abdullahozguner/StagedImports/archive/refs/tags/v0.1.0.tar.gz
+git clone --branch v0.1.1 --depth 1 https://github.com/abdullahozguner/StagedImports.git
+cd StagedImports
+node demo.mjs
 ```
 
-To remove it, run `npm uninstall -g stagedimports`. To skip global installation, substitute `node "/path/to/StagedImports/cli.mjs"` for `stagedimports` in the examples below.
+After cloning, this example works offline. If you already have the repository, run just the last command from its root.
+
+</details>
+
+## Install
+
+For regular use, install the [tagged release](https://github.com/abdullahozguner/StagedImports/releases/tag/v0.1.1) directly from GitHub. This adds the `stagedimports` command to your global npm tools. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
+
+```sh
+npm install -g --ignore-scripts https://github.com/abdullahozguner/StagedImports/archive/refs/tags/v0.1.1.tar.gz
+```
+
+Check the installation with `stagedimports --version` (expected `0.1.1`). To remove it, run `npm uninstall -g stagedimports`. To skip global installation, substitute `node "/path/to/StagedImports/cli.mjs"` for `stagedimports` in the examples below.
 
 ## Check your project
 
-Run these from the Git repository you want to check. With nothing staged, the default mode can check zero files. Use `--all` for a first scan.
+Run these from the Git repository you want to check. Start with `stagedimports --all`. If a staged check selects zero source files, it now prints a hint. Even `--all` only sees indexed sources. A new file must be staged before its own imports can be checked.
 
 | Command | What gets checked |
 | --- | --- |
