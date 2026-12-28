@@ -1,5 +1,5 @@
-// Shared by the demo, benchmark and tests only. The scanning CLI never imports
-// this module. All Git mutations are limited to a disposable working tree.
+// Shared by the demo, benchmark and tests only. Only --demo imports this module
+// from the CLI. All Git mutations are limited to a disposable working tree.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

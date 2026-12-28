@@ -6,12 +6,14 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 const help = [
   'StagedImports ' + version + '  |  Check relative imports against the Git index.',
   '',
-  '  node cli.mjs [--all] [--json]',
-  '  node cli.mjs --help | --version',
+  '  stagedimports --demo       Try a temporary project.',
+  '  stagedimports              Check staged changes.',
+  '  stagedimports --all        Check the full Git index.',
+  '  stagedimports --json       Emit JSON. Combine with --all for a full report.',
+  '  stagedimports --help | --version',
   '',
-  '  Default     Check staged JS/TS sources and imports affected by removals.',
-  '  --all       Check every supported source in the index.',
-  '  --json      Emit one versioned JSON report on stdout.',
+  'Source checkout: replace stagedimports with node /path/to/StagedImports/cli.mjs',
+  'The default check also covers importers affected by staged removals.',
   '',
   'Exit 0 clean, 1 findings, 2 incomplete scan or invalid usage.',
   'Run from anywhere in a Git working tree. No project code is executed.',
@@ -42,10 +44,19 @@ function text(report) {
   if (lines.length) lines.push('');
   lines.push('StagedImports (' + report.mode + ')  |  Files checked ' + report.filesChecked
     + '  |  Relative imports checked ' + report.importsChecked + '  |  Findings ' + report.findings.length);
+  if (report.filesChecked === 0) {
+    lines.push(report.mode === 'staged'
+      ? 'No source files selected. Run stagedimports --all to check the full Git index.'
+      : 'No supported source files in the Git index. Review git status and stage the intended sources.');
+  }
   return lines.join('\n');
 }
 
 async function run(args) {
+  if (args.length === 1 && args[0] === '--demo') {
+    await import('./demo.mjs');
+    return;
+  }
   const json = args.includes('--json');
   const all = args.includes('--all');
   const base = { schemaVersion: 1, version, mode: all ? 'all' : 'staged' };
@@ -60,7 +71,7 @@ async function run(args) {
   let report;
   try {
     if (args.some(arg => !['--json', '--all'].includes(arg)) || new Set(args).size !== args.length) {
-      throw new CheckError('usage', 'Invalid options. Run node cli.mjs --help for usage.');
+      throw new CheckError('usage', 'Invalid options. Run stagedimports --help for usage.');
     }
     if (Number(process.versions.node.split('.')[0]) < 22) {
       throw new CheckError('node-version', 'StagedImports requires Node.js 22 or newer.');
