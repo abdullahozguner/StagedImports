@@ -1,12 +1,18 @@
-# Local verification
+# Verification
 
-Checked on 28 December 2026 with Node.js 24.24.0 and Git 2.56.1 on Linux x64. Node.js 22, macOS and native Windows were not available for direct execution. The test suite skips POSIX-only cases on Windows.
+We tested StagedImports 0.1.0 at [f81715c](https://github.com/abdullahozguner/StagedImports/commit/f81715c249523ffbbdea28c51eef5131a754b5dd) on 28 December 2026. Run `node verify.mjs` from the tool directory to repeat the tests, demo and mixed import check with your current Node version. Use `--json` for a machine-readable summary.
 
-Use `node verify.mjs` from the tool directory to reproduce the core checks with your current runtime. Repeat with each Node version available to you. The Windows filename tests pass a platform argument to the resolver on Linux. They do not exercise Windows processes or NTFS.
+| Platform | Node.js | Git | Passed | Failed | Skipped | Demo | Mixed check |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| Linux x64 | 24.24.0 | 2.56.1 | 66 | 0 | 0 | Pass | Pass |
+| Windows x64 | 22.16.0 | 2.55.0.windows.3 | 60 | 0 | 6 | Pass | Pass |
+| Windows x64 | 24.22.1 | 2.55.0.windows.3 | 60 | 0 | 6 | Pass | Pass |
+
+Both Windows runs used a fresh native checkout and returned exit code 0. The six [POSIX-only tests](../test/safety.test.mjs) cover unusual file names and encodings, Git helper programs, permissions and symbolic links. These tests ran on Linux. Repeating the Windows checks separately produced the same results. The checkout and its Git index remained unchanged. Native macOS and Linux with Node.js 22 were not tested.
 
 ## Functional checks
 
-- `node --test` passed 66 of 66 tests, with no failures or skips. Coverage includes staged versus working copies, partial staging, intent-to-add, deletions, renames, linked worktrees, alternate indexes, SHA-256 repositories, type-only references and JSX.
+- The suite covers staged versus working copies, partial staging, intent-to-add, deletions, renames, linked worktrees, alternate indexes, SHA-256 repositories, type-only references and JSX.
 - Safety checks cover ignored unreadable files, project configuration side effects, Git filters and tracing, unusual filenames, malformed sources, conflicting index entries, changed snapshots, symlinks, submodules and unavailable blobs.
 - `node demo.mjs` reported three findings and then zero after the fixture correction. The sample JSON in the [README](../README.md) matched an actual CLI response and validated against the [schema](report.schema.json).
 - A temporary copy of the tool staged with `core.autocrlf=true` retained the parser and license bytes. Scanning that copy with `--all` checked 19 sources and 27 relative imports, returned no findings and left the index bytes unchanged. This exercises Git line-ending rules on Linux.
@@ -19,7 +25,7 @@ Use `node verify.mjs` from the tool directory to reproduce the core checks with 
 - A temporary POSIX pre-commit hook in a disposable repository blocked two incomplete commits. The same commits succeeded when the target was included. One pair used explicit paths, so Git supplied a temporary index.
 - A local copy of [HandoffLatch](https://github.com/abdullahozguner/HandoffLatch/tree/106e06932cbb7483c2a41849e438bd3e67b90f85) returned zero findings across 24 sources and 30 imports. Removing `snapshot.mjs` from a separate temporary index left the file on disk. The tool reported the two affected imports in `cli.mjs` and `mcp.mjs`. Restoring the index cleared both findings. The original index remained unchanged.
 
-## Performance smoke test
+## Linux performance smoke test
 
 `node bench.mjs` created a temporary repository with 1,000 small TypeScript modules importing the same staged dependency. Each sample includes starting Node, running the Git subprocesses, checking imports and collecting CLI JSON. Repository setup and validation of the recorded counts are outside the timer.
 
