@@ -2,9 +2,9 @@
 
 **Catch broken relative imports before you commit JavaScript or TypeScript.**
 
-Your app runs because `Title.ts` exists on your laptop. You staged the component that imports it and forgot to stage `Title.ts`. StagedImports checks the files in Git’s staging area, so it can catch the missing dependency while the app still works locally.
+You staged `App.tsx` but forgot `Title.ts`. Your app still runs locally. StagedImports reads the **Git staging area** and flags the missing file before your teammates pull the commit. It never runs your project or stages files.
 
-[Run the demo](#try-it-locally) · [Check a project](#check-your-project) · [Use a Git hook](#optional-pre-commit-use) · [Read the JSON schema](docs/report.schema.json)
+[Run the demo](#try-it-locally) · [Check a project](#check-your-project) · [Git hook](#optional-pre-commit-use) · [JSON schema](docs/report.schema.json) · [Release notes](https://github.com/abdullahozguner/StagedImports/releases/latest)
 
 ![The demo finds the wrong directory case, an untracked TypeScript dependency and an ignored local file. After fixing the staged app, it reports zero findings.](docs/demo.gif)
 
@@ -18,7 +18,7 @@ cd StagedImports
 node demo.mjs
 ```
 
-Already have the source? Run `node demo.mjs` in the directory containing `cli.mjs`. The demo creates a temporary repository, shows three findings, fixes its own sample and removes the repository.
+Expect **3 findings → 0 findings**. The demo fixes its own sample in a temporary Git repository and removes it when finished.
 
 <details>
 <summary>What the demo catches</summary>
@@ -35,7 +35,10 @@ The corrected example ends with two relative imports checked and zero findings.
 
 ## Check your project
 
-Run the CLI from the project you want to check. Replace the path below with the path to your copy of StagedImports. The check leaves the index and working files untouched.
+Open the project you want to check. Replace the example path with the location of the copy you cloned.
+
+- **Before a commit**, run the first command after staging your changes. With nothing staged, the default check can report zero files checked.
+- **For a baseline or CI**, use `--all` to scan every supported source in the index. Add `--json` to either mode for machine-readable output.
 
 ```sh
 node "/path/to/StagedImports/cli.mjs"
@@ -52,22 +55,6 @@ $LASTEXITCODE
 
 The current directory selects the repository. Running inside a subdirectory still checks the entire index. The CLI respects an alternate `GIT_INDEX_FILE`, including the temporary index Git may supply during a commit.
 
-### Optional local npm command
-
-To build an offline archive from a Git checkout, run this in the StagedImports directory. The archive is written to the current directory. GitHub’s automatic source ZIP contains the source needed to build it.
-
-```sh
-npm pack --offline --ignore-scripts
-```
-
-If you already have a release archive with a `.tgz` file, you can use that file directly. Run the next command inside the project where you want the executable. This opt-in installation changes the project’s development dependencies and can update its lockfile.
-
-```sh
-npm install --save-dev --offline --ignore-scripts --no-audit --no-fund "/path/to/StagedImports/stagedimports-0.1.0.tgz"
-```
-
-Use `stagedimports` inside an npm script or invoke `./node_modules/.bin/stagedimports` directly. In PowerShell the local launcher is `.\node_modules\.bin\stagedimports.cmd`. The npm archive has no external package dependencies. Offline installation in an existing project requires its other dependencies to be available locally. For a team, use a shared, project-relative archive path if you intend to commit the dependency.
-
 ## Choose the check
 
 | Command | Scope |
@@ -77,7 +64,7 @@ Use `stagedimports` inside an npm script or invoke `./node_modules/.bin/stagedim
 | `node cli.mjs --json` | Send one machine-readable report to standard output. Combine with `--all` in either order. |
 | `node cli.mjs --help` or `--version` | Show usage or print the version without opening a repository. |
 
-A staged removal triggers a scan of the remaining indexed sources. For unchanged importers, only references whose candidate paths include a removed path count in the default mode. This catches a deleted dependency without reporting every old missing import. A parse error in a source needed for this scan still stops the check. A clean baseline with no staged changes can report zero files checked.
+A staged removal triggers a scan of the remaining indexed sources. For unchanged importers, only references whose candidate paths include a removed path count in the default mode. This catches a deleted dependency without reporting every old missing import. A parse error in a source needed for this scan still stops the check.
 
 ### Optional pre-commit use
 
@@ -165,6 +152,22 @@ For exact matches, Git must have the referenced object locally. The scanner chec
 
 The CLI stops with exit `2` for an unmerged index, ambiguous case or Unicode-normalization collisions anywhere in the index, an unavailable object, unsupported source syntax, or a selected source or lookup crossing a symlink or submodule. Git paths and source must be UTF-8. Sources with NUL bytes or over 8 MiB are rejected. Each Git process has a 60-second timeout and a 128 MiB output cap. Use a trusted local Node and Git installation and a stable checkout. No lock is held during a scan.
 
+## Optional local npm command
+
+To build an offline archive from a Git checkout, run this in the StagedImports directory. The archive is written to the current directory. GitHub’s automatic source ZIP contains the source needed to build it.
+
+```sh
+npm pack --offline --ignore-scripts
+```
+
+Use the generated `stagedimports-0.1.0.tgz` file for the next command. Run it inside the project where you want the executable. This opt-in installation changes the project’s development dependencies and can update its lockfile.
+
+```sh
+npm install --save-dev --offline --ignore-scripts --no-audit --no-fund "/path/to/StagedImports/stagedimports-0.1.0.tgz"
+```
+
+Use `stagedimports` inside an npm script or invoke `./node_modules/.bin/stagedimports` directly. In PowerShell the local launcher is `.\node_modules\.bin\stagedimports.cmd`. The npm archive has no external package dependencies. Offline installation in an existing project requires its other dependencies to be available locally. For a team, use a shared, project-relative archive path if you intend to commit the dependency.
+
 ## Verify this copy
 
 Run this from the extracted directory on Linux, macOS or Windows. It runs the suite, demo and mixed check with your current Node version in temporary repositories. It prints the runtime versions, pass count and skips. Add `--json` for one machine-readable summary.
@@ -189,7 +192,6 @@ The benchmark creates 1,000 small TypeScript importers plus one shared dependenc
 
 StagedImports uses the [MIT license](LICENSE). The manifest keeps public npm publishing disabled. The [embedded parser](vendor/README.md) includes its [own MIT notice](vendor/babel-parser.LICENSE). See the [changelog](CHANGELOG.md) for release details.
 
-
 ## Feedback
 
-Did a check miss a broken import or flag one that works? A tiny example showing what you staged and what stayed on disk is especially useful. See [Contributing](CONTRIBUTING.md) and [Security and privacy](SECURITY.md) before sharing details.
+[Report a missed import or false alarm](https://github.com/abdullahozguner/StagedImports/issues/new?template=import-report.md) or [share first-run feedback](https://github.com/abdullahozguner/StagedImports/issues/new?template=feedback.md). Use a small fictional example showing what you staged and what stayed on disk. See [Contributing](CONTRIBUTING.md) and [Security and privacy](SECURITY.md) before sharing details.
