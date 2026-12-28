@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 · 2026-12-28
+
+- Add public npm package metadata and link the package to its source, documentation and issue tracker. The CLI and report format are unchanged.
+
 ## 0.1.1 · 2026-12-28
 
 - Run `stagedimports --demo` without cloning the repository. Help and invalid-option messages use the installed command.

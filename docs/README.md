@@ -85,7 +85,7 @@ Text findings and summaries go to stdout. Text errors go to stderr. With `--json
 ```json
 {
   "schemaVersion": 1,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mode": "staged",
   "status": "findings",
   "filesChecked": 1,
@@ -135,10 +135,10 @@ To build an offline archive from a Git checkout, run this in the StagedImports d
 npm pack --offline --ignore-scripts
 ```
 
-Use the generated `stagedimports-0.1.1.tgz` file for the next command. Run it inside the project where you want the executable. This opt-in installation changes the project’s development dependencies and can update its lockfile.
+Use the generated `stagedimports-0.1.2.tgz` file for the next command. Run it inside the project where you want the executable. This opt-in installation changes the project’s development dependencies and can update its lockfile.
 
 ```sh
-npm install --save-dev --offline --ignore-scripts --no-audit --no-fund "/path/to/StagedImports/stagedimports-0.1.1.tgz"
+npm install --save-dev --offline --ignore-scripts --no-audit --no-fund "/path/to/StagedImports/stagedimports-0.1.2.tgz"
 ```
 
 Use `stagedimports` inside an npm script or invoke `./node_modules/.bin/stagedimports` directly. In PowerShell the local launcher is `.\node_modules\.bin\stagedimports.cmd`. The npm archive has no external package dependencies. Offline installation in an existing project requires its other dependencies to be available locally. For a team, use a shared, project-relative archive path if you intend to commit the dependency.
@@ -165,4 +165,4 @@ The benchmark creates 1,000 small TypeScript importers plus one shared dependenc
 
 ## License and distribution
 
-StagedImports uses the [MIT license](../LICENSE). The manifest keeps public npm publishing disabled. The [embedded parser](../vendor/README.md) includes its [own MIT notice](../vendor/babel-parser.LICENSE). See the [changelog](../CHANGELOG.md) for release details.
+StagedImports uses the [MIT license](../LICENSE). The [embedded parser](../vendor/README.md) includes its [own MIT notice](../vendor/babel-parser.LICENSE). See the [changelog](../CHANGELOG.md) for release details.

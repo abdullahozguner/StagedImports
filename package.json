@@ -1,7 +1,6 @@
 {
   "name": "stagedimports",
-  "version": "0.1.1",
-  "private": true,
+  "version": "0.1.2",
   "description": "Check relative imports against the Git index before committing.",
   "license": "MIT",
   "type": "module",
@@ -12,13 +11,44 @@
     "stagedimports": "cli.mjs"
   },
   "files": [
-    "cli.mjs", "lib", "vendor", "docs", "support", "scripts", "test", "demo.mjs",
-    "bench.mjs", "verify.mjs", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md"
+    "cli.mjs",
+    "lib",
+    "vendor",
+    "docs",
+    "support",
+    "scripts",
+    "test",
+    "demo.mjs",
+    "bench.mjs",
+    "verify.mjs",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
   ],
   "scripts": {
     "test": "node --test",
     "demo": "node demo.mjs",
     "bench": "node bench.mjs",
     "verify": "node verify.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullahozguner/StagedImports.git"
+  },
+  "homepage": "https://github.com/abdullahozguner/StagedImports#readme",
+  "bugs": {
+    "url": "https://github.com/abdullahozguner/StagedImports/issues"
+  },
+  "keywords": [
+    "git",
+    "cli",
+    "typescript",
+    "javascript",
+    "imports",
+    "pre-commit"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
