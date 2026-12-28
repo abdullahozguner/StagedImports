@@ -1,0 +1,5 @@
+vendor/babel-parser.cjs text eol=lf
+vendor/babel-parser.LICENSE text eol=lf
+*.gif binary
+
+/vendor/babel-parser.cjs linguist-vendored
