@@ -11,7 +11,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-37465c" alt="MIT license"></a>
 </p>
 
-[Try it](#try-it-locally) · [Install](#install) · [Git hook](#optional-pre-commit-use) · [JSON schema](docs/report.schema.json) · [Reference](docs/README.md)
+<p align="center">
+  <a href="#try-it-locally">Try the demo</a> · <a href="#check-your-project">Check your project</a> · <a href="#optional-pre-commit-use">Git hook</a> · <a href="#act-on-a-finding">Fix a finding</a> · <a href="docs/README.md">Reference</a>
+</p>
 
 You staged `App.tsx` but forgot `Title.ts`. Your app runs locally. The next checkout breaks. StagedImports checks the **Git staging area** without executing your project or modifying files.
 
@@ -55,6 +57,14 @@ After cloning, this example works offline. If you already have the repository, r
 
 </details>
 
+### Try it in your repository
+
+From your Git project, **check the next commit** without a global install. The check reads staged code, so a fix you only saved on disk will still be reported.
+
+```sh
+npx --ignore-scripts https://github.com/abdullahozguner/StagedImports/archive/refs/tags/v0.1.2.tar.gz
+```
+
 ## Install
 
 For regular use, install the [tagged release](https://github.com/abdullahozguner/StagedImports/releases/tag/v0.1.2) directly from GitHub. This adds the `stagedimports` command to your global npm tools. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
@@ -67,7 +77,7 @@ Check the installation with `stagedimports --version` (expected `0.1.2`). To rem
 
 ## Check your project
 
-Run these from the Git repository you want to check. Start with `stagedimports --all`. If a staged check selects zero source files, it now prints a hint. Even `--all` only sees indexed sources. A new file must be staged before its own imports can be checked.
+Run these from the Git repository you want to check. **Zero files checked?** Run `git diff --cached --name-only` to see what you staged. Use `stagedimports --all` to check every indexed source. A new file must be staged before its own imports can be checked.
 
 | Command | What gets checked |
 | --- | --- |
@@ -86,7 +96,7 @@ Exit **0** means clean, **1** means findings, and **2** means the check could no
 
 If `Title.ts` belongs in the change, review it, run `git add src/Title.ts` and check again. For `case-mismatch`, copy the spelling Git tracks. For `ignored`, check whether the dependency belongs in a shared build. Keep local secrets out of Git.
 
-[All seven diagnostics and fixes](docs/README.md#act-on-a-finding)
+[All seven diagnostics and fixes](docs/README.md#act-on-a-finding) · [JSON schema](docs/report.schema.json)
 
 ### Optional pre-commit use
 
